@@ -467,7 +467,10 @@ function buildRoom(){lobTex();const R=G.room=new C.Group();world.add(R);const{W,
  for(const[x,z]of[[-30,-5],[32,12],[-4,-22]]){lbBox(4,.14,4,LT.steel,x,0,z,R,0);lbBox(4.3,.1,.4,lbHaz(4.3,.4),x,0,z-2.1,R,0);lbBox(.5,.2,.5,LT.dark,x+1.2,.14,z+1.2,R,0);lbBox(.5,.2,.5,LT.dark,x-1.2,.14,z+1.2,R,0)}
  // stations
  G.stn=[];G.cmd=lbCommand(-4,4);
- lbTerminal(23,-3,Math.PI,'deploy');lbTerminal(7,9,Math.atan2(-11,-5),'squad');lbTerminal(-24,-25.5,Math.PI,'profile');
+ // Rotate the three interactive PC stations 180 degrees in place.
+ lbTerminal(23,-3,Math.PI*2,'deploy');
+ lbTerminal(7,9,Math.atan2(-11,-5)+Math.PI,'squad');
+ lbTerminal(-24,-25.5,0,'profile');
  lbBreak(-36,20);
  const tag=(t,x,y,z)=>{const cv=document.createElement('canvas');cv.width=768;cv.height=128;const c=cv.getContext('2d');c.textAlign='center';c.font='bold 44px system-ui';c.lineWidth=8;c.strokeStyle='#000';c.strokeText(t,384,50);c.fillStyle='#fff';c.fillText(t,384,50);c.font='bold 36px system-ui';c.strokeText('use [E]',384,100);c.fillStyle='#39d0ff';c.fillText('use [E]',384,100);
   const s=new C.Sprite(new C.SpriteMaterial({map:new C.CanvasTexture(cv),depthTest:false,transparent:true}));s.scale.set(13.5,2.25,1);s.position.set(x,y,z);s.renderOrder=11;R.add(s);return s};
